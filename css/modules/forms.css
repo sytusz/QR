@@ -1,0 +1,315 @@
+/* Sakuga cel-shaded tabs, inked inputs, tactile swatches, and offset buttons */
+.type-tabs {
+  max-width: 100%;
+}
+
+sakuga-tabs {
+  display: block;
+  max-width: 100%;
+}
+
+sakuga-tabs::part(tabs) {
+  box-shadow: 5px 6px 0 var(--sk-soft);
+}
+
+sakuga-tabs::part(tab) {
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  padding: 8px 14px;
+}
+
+sakuga-input {
+  display: block;
+  width: 100%;
+  --sk-input-width: 100%;
+}
+
+sakuga-input::part(input) {
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 999px;
+  box-shadow: 4px 5px 0 var(--sk-soft);
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--sk-ink);
+  text-align: start;
+  transition: background var(--transition), box-shadow var(--transition);
+}
+
+sakuga-input::part(input):focus {
+  background: var(--sk-tint);
+  box-shadow: 5px 6px 0 var(--sk-acc);
+}
+
+sakuga-input.ltr-input::part(input) {
+  direction: ltr;
+  text-align: left;
+}
+
+sakuga-select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  position: relative;
+  z-index: 5;
+}
+
+sakuga-select[data-open],
+sakuga-select:focus-within {
+  z-index: 300;
+}
+
+.field-group:has(sakuga-select[data-open]),
+.appearance-grid:has(sakuga-select[data-open]),
+.field-grid:has(sakuga-select[data-open]) {
+  position: relative;
+  z-index: 300;
+}
+
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+[data-panel="vcard"] .field-grid {
+  gap: 5px 10px;
+}
+
+[data-panel="vcard"] sakuga-input::part(input) {
+  height: 34px;
+}
+
+.appearance-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field-span-2 {
+  grid-column: span 2;
+}
+
+.field-span-3 {
+  grid-column: span 3;
+}
+
+.field-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--sk-text-secondary);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+
+.field-value-hint {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--sk-pri);
+}
+
+.textarea-input {
+  width: 100%;
+  padding: 10px 16px;
+  border: var(--border-ink);
+  border-radius: 14px;
+  background: var(--sk-card);
+  color: var(--sk-ink);
+  font-size: 0.88rem;
+  font-weight: 600;
+  box-shadow: 5px 6px 0 var(--sk-soft);
+  resize: none;
+  height: 60px;
+  transition: border-color var(--transition), background var(--transition), box-shadow var(--transition);
+}
+
+.textarea-input::placeholder {
+  color: var(--sk-text-muted);
+}
+
+.textarea-input:focus {
+  outline: none;
+  background: var(--sk-tint);
+  box-shadow: 5px 6px 0 var(--sk-acc);
+}
+
+.checkbox-wrap {
+  margin-top: 8px;
+}
+
+sakuga-checkbox {
+  display: inline-block;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--sk-ink);
+}
+
+.color-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.color-row sakuga-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.swatch-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.swatch-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: var(--border-ink);
+  box-shadow: 2px 2px 0 var(--sk-soft);
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.swatch-btn:hover {
+  transform: scale(1.12);
+}
+
+.swatch-btn[aria-checked="true"] {
+  transform: scale(1.12);
+  box-shadow: 0 0 0 2.5px var(--sk-card), 0 0 0 4.5px var(--sk-acc);
+}
+
+.swatch-navy { background: #0f2344; }
+.swatch-black { background: #111116; }
+.swatch-emerald { background: #16a34a; }
+.swatch-crimson { background: #ff2e6c; }
+.swatch-indigo { background: #7c5cff; }
+
+.color-pair-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.slider-pair-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.slider-slot {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 6px 12px 0;
+  background: var(--sk-paper);
+  border: 2px solid var(--sk-ink);
+  border-radius: 12px;
+  box-shadow: 3px 4px 0 var(--sk-soft);
+}
+
+sakuga-slider {
+  display: block;
+  width: 100%;
+  direction: ltr;
+  --sk-slider-width: 100%;
+  margin: 22px 0 0;
+}
+
+.file-drop {
+  padding: 5px 10px;
+  border: 2px dashed var(--sk-ink);
+  border-radius: 999px;
+  background: var(--sk-tint);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.file-open-btn {
+  padding: 4px 14px;
+  border: 2px solid var(--sk-ink);
+  border-radius: 999px;
+  background: var(--sk-card);
+  color: var(--sk-ink);
+  font-size: 0.78rem;
+  font-weight: 700;
+  box-shadow: 2px 3px 0 var(--sk-soft);
+  cursor: pointer;
+  transition: transform var(--transition), background var(--transition);
+}
+
+.file-open-btn:hover {
+  background: var(--sk-acc);
+  color: var(--sk-inverse);
+  transform: translate(-1px, -1px);
+}
+
+.file-hint {
+  font-size: 0.74rem;
+  color: var(--sk-text-secondary);
+}
+
+.submit-bar {
+  margin-top: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+sakuga-button {
+  display: block;
+  width: 100%;
+}
+
+sakuga-button::part(button) {
+  width: 100%;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-size: 0.94rem;
+  font-weight: 700;
+  box-shadow: 4px 5px 0 var(--sk-soft);
+}
+
+#btn-generate::part(button) {
+  background: var(--sk-acc);
+  color: var(--sk-inverse);
+  box-shadow: 4px 5px 0 var(--sk-ink);
+}
+
+sakuga-toast {
+  position: fixed;
+  left: 24px;
+  bottom: 64px;
+  z-index: 900;
+  width: auto;
+  min-width: 260px;
+  pointer-events: none;
+}
+
+sakuga-toast::part(toast) {
+  width: max-content;
+  min-width: 260px;
+  max-width: min(92vw, 440px);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  pointer-events: auto;
+}

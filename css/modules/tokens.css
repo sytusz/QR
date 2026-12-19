@@ -1,0 +1,39 @@
+/* Sakuga VFX manga paper, ink, and cel-shading design tokens */
+:root {
+  --sk-paper: #f7f5f0;
+  --sk-card: #ffffff;
+  --sk-tint: #f2edff;
+  --sk-hover: #ece6ff;
+
+  --sk-ink: #111116;
+  --sk-text-secondary: #3f3f4a;
+  --sk-text-muted: #6b6b7a;
+  --sk-dim: #6b6b7a;
+  --sk-soft: #d5caff;
+  --sk-bw: 2px;
+  --sk-r: 6px;
+  --sk-sh: 2px 2px 0 rgba(17, 17, 22, 0.14);
+  --sk-input-width: 100%;
+  --sk-inverse: #ffffff;
+
+  --sk-acc: #ff2e6c;
+  --sk-acc-hover: #e01f5a;
+  --sk-pri: #7c5cff;
+
+  --sk-danger: #b91c1c;
+  --sk-danger-bg: #fff1f2;
+  --sk-ok: #16a34a;
+
+  --border-ink: 2px solid var(--sk-ink);
+  --shadow-sm: 2px 2px 0 var(--sk-ink);
+  --shadow-md: 4px 4px 0 var(--sk-ink);
+  --shadow-acc: 3px 3px 0 var(--sk-acc);
+
+  --radius-xs: 6px;
+  --radius-panel: 10px;
+  --container-max: 1180px;
+  --transition: 0.14s ease;
+
+  --font-sans: "Readex Pro", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: Consolas, "Courier New", monospace;
+}

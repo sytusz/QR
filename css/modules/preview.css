@@ -1,0 +1,78 @@
+/* Manga cel-sheet QR preview stage */
+.preview-card {
+  background: var(--sk-card);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  gap: 10px;
+}
+
+.preview-card .section-heading {
+  align-self: center;
+}
+
+.preview-stage {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-height: 360px;
+  border: var(--border-ink);
+  border-radius: var(--radius-xs);
+  background-color: var(--sk-paper);
+  background-image: radial-gradient(rgba(124, 92, 255, 0.16) 1.2px, transparent 1.2px);
+  background-size: 12px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.preview-image {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  background: #ffffff;
+  border: var(--border-ink);
+  border-radius: 4px;
+  box-shadow: var(--shadow-md);
+}
+
+.preview-placeholder {
+  color: var(--sk-text-secondary);
+  font-size: 0.86rem;
+  font-weight: 500;
+  padding: 12px 16px;
+  background: var(--sk-card);
+  border: 1.5px dashed var(--sk-ink);
+  border-radius: var(--radius-xs);
+}
+
+.preview-footer {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.preview-meta {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--sk-text-secondary);
+  min-height: 1.2em;
+  direction: ltr;
+}
+
+.preview-actions {
+  width: 100%;
+  display: flex;
+}
+
+#btn-download::part(button) {
+  background: var(--sk-ink);
+  color: var(--sk-inverse);
+  box-shadow: 4px 5px 0 var(--sk-soft);
+}

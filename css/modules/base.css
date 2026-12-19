@@ -1,0 +1,66 @@
+/* Base reset, halftone manga paper backdrop, and Readex Pro RTL typography */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100dvh;
+  overflow: hidden;
+  background-color: var(--sk-paper);
+}
+
+html {
+  scrollbar-gutter: stable;
+  font-size: 13.5px;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-sans);
+  color: var(--sk-ink);
+  background-color: var(--sk-paper);
+  background-image: radial-gradient(rgba(17, 17, 22, 0.1) 1px, transparent 1px);
+  background-size: 16px 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--sk-ink);
+  font-weight: 700;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+.ltr-input {
+  direction: ltr;
+  text-align: left;
+}
+
+.hidden,
+[hidden] {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  opacity: 0 !important;
+}

@@ -1,0 +1,302 @@
+/* Tablet and mobile responsive rules for Sakuga manga layout */
+
+/* Compact 14" laptop viewports (e.g. 1280x720, 1536x730) with zero scroll */
+@media (max-height: 780px) and (min-width: 861px) {
+  .site-header {
+    padding-top: 6px;
+  }
+
+  .nav-bar {
+    min-height: 40px;
+    padding: 4px 10px;
+  }
+
+  .studio-main {
+    padding: 8px 0;
+    gap: 12px;
+  }
+
+  .panel-card {
+    padding: 10px 16px;
+  }
+
+  .section-row {
+    margin-bottom: 4px;
+  }
+
+  .type-panels-slot {
+    height: 152px;
+  }
+
+  [data-panel="vcard"] .field-grid {
+    gap: 4px 8px;
+  }
+
+  [data-panel="vcard"] sakuga-input::part(input) {
+    height: 30px;
+    font-size: 0.82rem;
+  }
+
+  .divider {
+    margin: 6px 0;
+  }
+
+  .color-pair-grid {
+    margin-top: 6px;
+  }
+
+  .swatch-row {
+    margin-top: 4px;
+  }
+
+  .swatch-btn {
+    width: 20px;
+    height: 20px;
+  }
+
+  .slider-pair-row {
+    margin-top: 6px;
+  }
+
+  .slider-slot {
+    padding: 4px 10px 0;
+  }
+
+  sakuga-slider {
+    margin: 18px 0 0;
+  }
+
+  sakuga-button::part(button) {
+    padding: 7px 14px;
+    font-size: 0.88rem;
+  }
+
+  .site-footer {
+    padding-bottom: 6px;
+  }
+
+  .footer-bar {
+    min-height: 36px;
+    padding: 3px 10px;
+  }
+}
+
+@media (max-width: 860px) {
+  html,
+  body {
+    height: auto;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .site-header {
+    padding: 10px 12px 0;
+  }
+
+  .nav-bar,
+  .footer-bar {
+    width: 100%;
+  }
+
+  .studio-main {
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    padding: 12px;
+    align-items: stretch;
+  }
+
+  .panel-card {
+    padding: 16px;
+    height: auto;
+    max-height: none;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .section-row,
+  .controls-form,
+  .type-panels-slot,
+  .field-group,
+  .slider-slot {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .type-panels-slot {
+    height: auto;
+    display: block;
+  }
+
+  .preview-stage {
+    aspect-ratio: auto;
+    max-height: 300px;
+    min-height: 220px;
+  }
+
+  .site-footer {
+    padding: 0 12px 12px;
+  }
+}
+
+@media (max-width: 600px) {
+  html {
+    font-size: 14px;
+  }
+
+  .nav-bar {
+    min-height: 44px;
+    padding: 5px 10px;
+  }
+
+  .brand-pill {
+    padding: 2px 4px;
+    font-size: 0.78rem;
+  }
+
+  .nav-site-link {
+    padding: 4px 10px;
+    font-size: 0.72rem;
+  }
+
+  .studio-main {
+    padding: 10px;
+    gap: 12px;
+  }
+
+  .panel-card {
+    padding: 14px;
+  }
+
+  .section-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .type-tabs {
+    width: 100%;
+    overflow: visible;
+    padding: 4px 0 4px;
+  }
+
+  sakuga-tabs::part(tabs) {
+    width: 100%;
+  }
+
+  sakuga-tabs::part(tab) {
+    flex: 1;
+    padding: 8px 4px;
+    font-size: 0.76rem;
+    text-align: center;
+  }
+
+  .field-grid,
+  .appearance-grid,
+  .color-pair-grid,
+  .slider-pair-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .field-span-2,
+  .field-span-3 {
+    grid-column: 1 / -1;
+  }
+
+  /* 16px inputs and 44px height prevent iOS Safari focus zoom and improve thumb tapping */
+  .textarea-input,
+  sakuga-input::part(input),
+  [data-panel="vcard"] sakuga-input::part(input) {
+    font-size: 16px;
+    height: 44px;
+  }
+
+  .textarea-input {
+    padding: 10px 14px;
+    height: 76px;
+  }
+
+  .color-trigger {
+    width: 44px;
+    height: 44px;
+  }
+
+  .swatch-row {
+    gap: 10px;
+    margin-top: 8px;
+  }
+
+  .swatch-btn {
+    width: 28px;
+    height: 28px;
+  }
+
+  .file-drop {
+    flex-direction: column;
+    align-items: stretch;
+    border-radius: 14px;
+    padding: 10px;
+    text-align: center;
+  }
+
+  .file-open-btn {
+    min-height: 40px;
+    font-size: 0.86rem;
+  }
+
+  .slider-slot {
+    padding: 8px 14px 4px;
+  }
+
+  sakuga-slider {
+    margin: 28px 0 0;
+  }
+
+  sakuga-button::part(button) {
+    min-height: 46px;
+    font-size: 0.94rem;
+  }
+
+  sakuga-toast {
+    left: 12px;
+    right: 12px;
+    bottom: 16px;
+    min-width: 0;
+  }
+
+  sakuga-toast::part(toast) {
+    min-width: 0;
+    max-width: calc(100vw - 24px);
+    font-size: 0.86rem;
+  }
+
+  .preview-stage {
+    max-height: 260px;
+    min-height: 200px;
+    padding: 12px;
+  }
+
+  .site-footer {
+    padding: 0 10px max(12px, env(safe-area-inset-bottom));
+  }
+
+  .footer-bar {
+    padding: 8px 10px;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .footer-meta {
+    font-size: 0.72rem;
+  }
+
+  .footer-credit-cell {
+    padding: 4px 12px;
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+}

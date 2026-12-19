@@ -1,0 +1,230 @@
+/* Sakuga ground-slam color picker dialog */
+
+.color-trigger {
+  flex: 0 0 auto;
+  width: 38px;
+  height: 38px;
+  padding: 3px;
+  border: var(--border-ink);
+  border-radius: 50%;
+  background: var(--sk-card);
+  box-shadow: 3px 4px 0 var(--sk-soft);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.color-trigger:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 5px 0 var(--sk-acc);
+}
+
+.color-trigger-fill {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 1.5px solid rgba(17, 17, 22, 0.22);
+  display: block;
+}
+
+.color-trigger-fill[data-initial="#0f2344"] { background: #0f2344; }
+.color-trigger-fill[data-initial="#ffffff"] { background: #ffffff; }
+
+.color-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 800;
+  background: rgba(17, 17, 22, 0.36);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.color-modal {
+  width: min(100%, 340px);
+  padding: 20px;
+  background: var(--sk-card);
+  border: 3px solid var(--sk-ink);
+  border-radius: 16px;
+  box-shadow: 7px 8px 0 var(--sk-soft);
+  transform-origin: 50% 100%;
+  will-change: transform, opacity;
+}
+
+@keyframes sakugaGroundSlam {
+  0% {
+    opacity: 0;
+    transform: translateY(-160px) scale(0.86, 1.24);
+  }
+  58% {
+    opacity: 1;
+    transform: translateY(6px) scale(1.1, 0.84);
+  }
+  78% {
+    transform: translateY(-3px) scale(0.97, 1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1, 1);
+  }
+}
+
+@keyframes sakugaZipUp {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1, 1);
+  }
+  35% {
+    opacity: 1;
+    transform: translateY(8px) scale(1.06, 0.86);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-200px) scale(0.45, 1.55);
+  }
+}
+
+.color-modal.is-slamming {
+  animation: sakugaGroundSlam 0.34s cubic-bezier(0.22, 1.28, 0.36, 1) forwards;
+}
+
+.color-modal.is-zipping {
+  animation: sakugaZipUp 0.22s ease-in forwards;
+}
+
+.color-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.color-modal-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--sk-ink);
+}
+
+.color-modal-preview {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  border: 2px solid var(--sk-ink);
+  border-radius: 999px;
+  background: var(--sk-paper);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  direction: ltr;
+}
+
+.color-modal-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid var(--sk-ink);
+}
+
+.color-palette-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.palette-chip {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  border: 2.2px solid var(--sk-ink);
+  box-shadow: 2px 3px 0 var(--sk-soft);
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.palette-chip:hover {
+  transform: scale(1.1);
+  box-shadow: 3px 4px 0 var(--sk-acc);
+}
+
+.palette-chip[aria-pressed="true"] {
+  transform: scale(1.1);
+  box-shadow: 0 0 0 3px var(--sk-acc);
+}
+
+.color-sliders {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.color-modal-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.color-btn-cancel,
+.color-btn-confirm {
+  padding: 9px 12px;
+  border: 2.4px solid var(--sk-ink);
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform var(--transition), opacity var(--transition);
+}
+
+.color-btn-cancel {
+  background: var(--sk-card);
+  color: var(--sk-ink);
+  box-shadow: 3px 4px 0 var(--sk-soft);
+}
+
+.color-btn-confirm {
+  background: var(--sk-ink);
+  color: var(--sk-inverse);
+  box-shadow: 3px 4px 0 var(--sk-acc);
+}
+
+.color-btn-cancel:active,
+.color-btn-confirm:active {
+  transform: scale(1.04, 0.9);
+}
+
+.logo-modal {
+  text-align: center;
+}
+
+.logo-close-btn {
+  padding: 5px 14px;
+  font-size: 0.78rem;
+}
+
+.logo-dropzone-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 10px 0 6px;
+}
+
+sakuga-dropzone::part(demo) {
+  display: none;
+}
+
+.logo-modal-hint {
+  margin-top: 8px;
+  font-size: 0.76rem;
+  color: var(--sk-text-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .color-modal.is-slamming,
+  .color-modal.is-zipping {
+    animation: none;
+  }
+}
